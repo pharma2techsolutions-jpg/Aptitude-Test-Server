@@ -45,7 +45,6 @@
             text-align: center;
         }
 
-        /* Technical Alert Icon */
         .icon-wrapper {
             margin-bottom: 24px;
             display: inline-flex;
@@ -94,7 +93,6 @@
             margin-bottom: 25px;
         }
 
-        /* Strict Warning Box */
         .warning-box {
             background: rgba(17, 24, 39, 0.8);
             border: 1px solid #27272a;
@@ -120,7 +118,6 @@
             line-height: 1.5;
         }
 
-        /* Security Console Logs */
         .security-logs {
             background: #030712;
             border: 1px solid #1f2937;
@@ -165,7 +162,7 @@
 <body>
 
     <div class="lock-container">
-        <!-- SVG Secure Lock Icon -->
+        <!-- Secure Lock Icon -->
         <div class="icon-wrapper">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
@@ -173,34 +170,34 @@
         </div>
 
         <br>
-        <div class="notice-badge">Session Expired</div>
+        <div class="notice-badge">REGISTRATION CLOSED</div>
         <h1>The Window For Aptitude Test Is Closed</h1>
         
         <p class="main-message">
-            The portal has automatically revoked access to the examination panel as the allocated deadline has passed. Late submissions or re-entry requests are strictly rejected by the secure gateway.
+            The scheduled time slot for this assessment officially concluded today at <strong>09:00 PM IST</strong>. The server has automatically revoked all access privileges, and no further responses or late requests will be accepted.
         </p>
 
-        <!-- Critical Policy Warning Box -->
+        <!-- Policy Warning Box -->
         <div class="warning-box">
-            <div class="warning-title">Important Notice</div>
+            <div class="warning-title">Important Policy Notice</div>
             <div class="warning-text">
-                Any deliberate attempt to bypass this restriction, refresh the core gateway, or inject custom scripts will be logged automatically and reported to the institutional evaluation committee.
+                Any deliberate attempts to bypass this restriction, refresh the core gateway, or inject custom scripts will be logged automatically and reported to the institutional evaluation committee.
             </div>
         </div>
 
-        <!-- Technical Metadata Logs for Psychological Impact -->
+        <!-- Technical Metadata Logs -->
         <div class="security-logs">
             <div class="log-line">
                 <span class="log-label">> PORTAL_STATUS:</span>
-                <span style="color: var(--alert-red); font-weight: bold;">LOCKED (TIMEOUT)</span>
+                <span style="color: var(--alert-red); font-weight: bold;">LOCKED (DEADLINE_REACHED)</span>
             </div>
             <div class="log-line">
-                <span class="log-label">> REQUEST_ACTION:</span>
-                <span>DENIED_BY_SERVER</span>
+                <span class="log-label">> CLOSURE_TIME:</span>
+                <span style="color: #38bdf8;">May 29, 2026 - 21:00:00 IST</span>
             </div>
             <div class="log-line">
-                <span class="log-label">> TIMESTAMP:</span>
-                <span id="log-time" style="color: #38bdf8;"></span>
+                <span class="log-label">> SERVER_ACTION:</span>
+                <span>DENIED_BY_GATEWAY</span>
             </div>
             <div class="log-line">
                 <span class="log-label">> CLIENT_INFO:</span>
@@ -210,21 +207,14 @@
     </div>
 
     <script>
-        // Generate current strict timestamp
-        function updateLog() {
-            const now = new Date();
-            document.getElementById('log-time').innerText = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
-            
-            // Detect user's basic system to make it look highly monitored
-            const userAgent = navigator.userAgent;
-            let browser = "Secured Node";
-            if(userAgent.includes("Chrome")) browser = "Chrome Core";
-            else if(userAgent.includes("Firefox")) browser = "Firefox Core";
-            else if(userAgent.includes("Safari")) browser = "Safari Engine";
-            
-            document.getElementById('client-browser').innerText = browser + " (Monitored)";
-        }
-        updateLog();
+        // Automatic Browser Detection for security impact
+        const userAgent = navigator.userAgent;
+        let browser = "Secured Node";
+        if(userAgent.includes("Chrome")) browser = "Chrome Core";
+        else if(userAgent.includes("Firefox")) browser = "Firefox Core";
+        else if(userAgent.includes("Safari")) browser = "Safari Engine";
+        
+        document.getElementById('client-browser').innerText = browser + " (Monitored)";
     </script>
 
 </body>
